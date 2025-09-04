@@ -7,9 +7,7 @@ const TILE_TYPES = {
   WALL: "wall",
   FLOOR: "floor",
   GENERATOR: "generator",
-  GENERATOR_USED: "generator_used", // New type for used generators
   TARGET: "target",
-  DANGER: "danger", // New red danger tile
 };
 
 // Level configurations
@@ -419,14 +417,15 @@ const GameBoard = ({ gameState, setGameState }) => {
       // Check if all targets are reached
       if (checkWinCondition(newBoard)) {
         const finalScore = calculateScore(newMovesUsed, 1); // Assuming level 1
-        const levelConfig = LEVELS[1];
         const isPerfect = newMovesUsed <= 0; // No par moves, so perfect is 0 moves
 
         setGameState((prev) => ({
           ...prev,
           gameOver: true,
           score: prev.score + finalScore,
-          message: `Puzzle Complete! Score: ${finalScore} (Moves: ${newMovesUsed})`,
+          message: `Puzzle Complete! ${
+            isPerfect ? "Perfect! " : ""
+          }Score: ${finalScore} (Moves: ${newMovesUsed})`,
         }));
         return;
       }
@@ -511,17 +510,9 @@ const GameBoard = ({ gameState, setGameState }) => {
         cellClass += " generator";
         backgroundColor = "#32CD32"; // Medium green for generators
         break;
-      case TILE_TYPES.GENERATOR_USED:
-        cellClass += " generator-used";
-        backgroundColor = "#FFD700"; // Bright gold for used generators
-        break;
       case TILE_TYPES.TARGET:
         cellClass += " target";
         backgroundColor = "#DAA520"; // Dull gold for targets
-        break;
-      case TILE_TYPES.DANGER:
-        cellClass += " danger";
-        backgroundColor = "#FF0000"; // Red for dangers
         break;
       default:
         backgroundColor = "#87CEEB";
@@ -536,8 +527,6 @@ const GameBoard = ({ gameState, setGameState }) => {
       />
     );
   };
-
-  const levelConfig = LEVELS[1]; // Assuming level 1 is the default for now
 
   return (
     <div className="game-board">
